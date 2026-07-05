@@ -9,3 +9,12 @@ body {
   background: #0B0B0B;
   color: white;
 }
+html,
+body,
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+* {
+  box-sizing: border-box;
+}

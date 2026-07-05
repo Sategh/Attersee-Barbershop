@@ -101,30 +101,96 @@ export default function Pricing() {
   return (
     <section
       id="preise"
-      className="bg-[#080808] py-36"
+      className="bg-[#080808] py-24 lg:py-36"
     >
-      <div className="max-w-7xl mx-auto px-8">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8">
 
         <div className="text-center">
 
-          <p className="uppercase tracking-[0.45em] text-yellow-500 font-semibold">
+          <p className="uppercase tracking-[0.35em] lg:tracking-[0.45em] text-yellow-500 font-semibold text-xs sm:text-sm">
             Unsere Preise
           </p>
 
-          <h2 className="text-5xl font-bold text-white mt-5">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mt-5">
             Transparente Preise
           </h2>
 
-          <p className="text-gray-400 text-lg mt-6 max-w-3xl mx-auto leading-8">
+          <p className="text-gray-400 text-base sm:text-lg mt-6 max-w-3xl mx-auto leading-8">
             Faire Preise, hochwertige Arbeit und keine versteckten Kosten.
-            Fahre mit der Maus über eine Leistung und erhalte sofort einen
-            Einblick.
           </p>
 
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 mt-20">
-         {/* Linke Seite */}
+        {/* Mobile */}
+
+        <div className="lg:hidden mt-16 space-y-6">
+
+          {services.map((service, index) => (          <motion.div
+            key={service.title}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.5,
+              delay: index * 0.08,
+            }}
+            viewport={{ once: true }}
+            className="overflow-hidden rounded-3xl border border-white/10 bg-[#141414] shadow-xl"
+          >
+
+            <img
+              src={service.image}
+              alt={service.title}
+              className="w-full h-56 object-cover"
+            />
+
+            <div className="p-6">
+
+              <div className="flex items-center justify-between">
+
+                <h3 className="text-white text-2xl font-bold">
+                  {service.title}
+                </h3>
+
+                <span className="text-yellow-500 text-2xl font-bold">
+                  {service.price}
+                </span>
+
+              </div>
+
+              <p className="text-gray-400 leading-8 mt-5">
+                {service.description}
+              </p>
+
+              <button
+                className="
+                mt-8
+                w-full
+                bg-yellow-600
+                hover:bg-yellow-500
+                transition-all
+                duration-300
+                py-4
+                rounded-full
+                text-white
+                font-semibold
+                "
+              >
+                Termin buchen
+              </button>
+
+            </div>
+
+          </motion.div>
+
+          ))}
+
+        </div>
+
+        {/* Desktop */}
+
+        <div className="hidden lg:grid lg:grid-cols-2 gap-16 mt-20">
+
+          {/* Linke Seite */}
 
           <div className="rounded-3xl overflow-hidden border border-white/10 bg-[#111111]">
 
@@ -146,11 +212,8 @@ export default function Pricing() {
                   active.title === service.title
                     ? "bg-white/5"
                     : "hover:bg-white/5"
-                }
-                `}
+                }`}
               >
-
-                {/* Goldene Linie */}
 
                 <span
                   className={`absolute left-0 top-0 h-full w-[4px] transition-all duration-300
@@ -159,26 +222,20 @@ export default function Pricing() {
                     active.title === service.title
                       ? "bg-yellow-500"
                       : "bg-transparent group-hover:bg-yellow-500"
-                  }
-                  `}
+                  }`}
                 />
 
-                <div>
+                <h3
+                  className={`font-semibold text-lg transition-all duration-300
 
-                  <h3
-                    className={`font-semibold text-lg transition-all duration-300
-
-                    ${
-                      active.title === service.title
-                        ? "text-yellow-500"
-                        : "text-white"
-                    }
-                    `}
-                  >
-                    {service.title}
-                  </h3>
-
-                </div>
+                  ${
+                    active.title === service.title
+                      ? "text-yellow-500"
+                      : "text-white"
+                  }`}
+                >
+                  {service.title}
+                </h3>
 
                 <span
                   className={`font-bold text-xl transition-all duration-300
@@ -187,8 +244,7 @@ export default function Pricing() {
                     active.title === service.title
                       ? "text-yellow-500"
                       : "text-white"
-                  }
-                  `}
+                  }`}
                 >
                   {service.price}
                 </span>
@@ -214,7 +270,7 @@ export default function Pricing() {
                   initial={{ opacity: 0, scale: 1.08 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: .35 }}
+                  transition={{ duration: 0.35 }}
                   className="w-full h-[540px] object-cover"
                 />
 
@@ -265,7 +321,7 @@ export default function Pricing() {
                     Termin buchen
                   </button>
 
-                </div>  
+                </div>
 
               </div>
 
