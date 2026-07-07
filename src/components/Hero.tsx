@@ -61,6 +61,11 @@ const Hero = () => {
           <div className="flex flex-col items-center sm:items-start gap-4 mt-10">
 
             <button
+            onClick={() =>
+  document
+    .getElementById("kontakt")
+    ?.scrollIntoView({ behavior: "smooth" })
+}
               className="
               w-full
               max-w-[280px]
@@ -79,6 +84,11 @@ const Hero = () => {
               Termin buchen
             </button>
                         <button
+                        onClick={() =>
+    document
+      .getElementById("preise")
+      ?.scrollIntoView({ behavior: "smooth" })
+  }
               className="
               w-full
               max-w-[280px]
